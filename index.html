@@ -1,67 +1,426 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Toufic Ahmed | Portfolio</title>
-<link rel="stylesheet" href="style.css">
-</head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Md Toufic Ahmed | Secure Intelligent Mobile Systems</title>
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
 
+    body {
+      background: #f9fbff;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    /* ---------- GRADIENT NAV (corporate multicolor) ---------- */
+    nav {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 18px 10%;
+      background: linear-gradient(145deg, #0b2c5f, #1e4a8c, #256f9e, #2c7fb8);
+      box-shadow: 0 8px 20px rgba(0,20,50,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav ul {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: 0.25s;
+      letter-spacing: 0.3px;
+    }
+    nav a:hover { opacity: 0.8; border-bottom: 2px solid #ffd966; }
+
+    /* ---------- HERO SECTION ---------- */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 80px 10%;
+      background: linear-gradient(135deg, #eef5ff 0%, #ffffff 80%);
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #0f2b5c, #1f5a9e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin: 0.5rem 0 0.5rem;
+      background: linear-gradient(135deg, #1d4ed8, #5f9ea0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 520px;
+      color: #2c3e50;
+      font-size: 1.1rem;
+      margin-top: 1rem;
+    }
+    .buttons {
+      margin-top: 30px;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 12px 30px;
+      background: linear-gradient(145deg, #2563eb, #1e3a8a);
+      color: white;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 500;
+      box-shadow: 0 6px 14px rgba(30, 58, 138, 0.3);
+      transition: 0.2s;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 22px rgba(0,35,100,0.25);}
+    .btn-outline {
+      padding: 10px 26px;
+      border: 2px solid #2563eb;
+      border-radius: 40px;
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      background: rgba(255,255,255,0.5);
+    }
+    .btn-outline:hover { background: #2563eb; color: white; border-color: #1e3a8a; }
+
+    .profile {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid #ffffff;
+      box-shadow: 0 20px 35px rgba(0,50,100,0.25);
+    }
+
+    /* ---------- SECTIONS (corporate gradient accents) ---------- */
+    section { padding: 70px 10%; }
+    h2 {
+      font-size: 2.3rem;
+      margin-bottom: 2rem;
+      background: linear-gradient(135deg, #1e3a8a, #2b6c9e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      border-left: 8px solid #256f9e;
+      padding-left: 20px;
+    }
+
+    /* ---------- SKILLS: animated slide-in + multicolor ---------- */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 24px;
+      overflow: hidden;
+    }
+    .card {
+      background: linear-gradient(145deg, #ffffff, #f2f9ff);
+      padding: 22px 12px;
+      border-radius: 20px;
+      text-align: center;
+      font-weight: 600;
+      color: #0c4a6e;
+      box-shadow: 0 10px 20px rgba(0, 40, 80, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      transition: all 0.2s ease;
+      animation: slideIn 0.6s ease-out forwards;
+      opacity: 0; /* set to final by keyframes */
+      transform: translateX(30px);
+    }
+    .card:nth-child(2) { animation-delay: 0.1s; }
+    .card:nth-child(3) { animation-delay: 0.15s; }
+    .card:nth-child(4) { animation-delay: 0.2s; }
+    .card:nth-child(5) { animation-delay: 0.25s; }
+    .card:nth-child(6) { animation-delay: 0.3s; }
+    .card:nth-child(7) { animation-delay: 0.35s; }
+    .card:nth-child(8) { animation-delay: 0.4s; }
+    .card:nth-child(9) { animation-delay: 0.45s; }
+    .card:nth-child(10) { animation-delay: 0.5s; }
+    .card:nth-child(11) { animation-delay: 0.55s; }
+    .card:nth-child(12) { animation-delay: 0.6s; }
+
+    @keyframes slideIn {
+      0% { opacity: 0; transform: translateX(40px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .card:hover {
+      background: linear-gradient(145deg, #d9efff, #b3dcff);
+      box-shadow: 0 16px 28px rgba(0,70,150,0.15);
+      transform: scale(1.02) translateY(-4px);
+    }
+
+    /* ---------- PROJECT CARDS (clickable, gradient) ---------- */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .project-card {
+      background: white;
+      padding: 28px 22px;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(0, 30, 70, 0.08);
+      transition: 0.25s;
+      border-left: 8px solid transparent;
+      border-image: linear-gradient(145deg, #2563eb, #2f80c0, #4aa3cf);
+      border-image-slice: 1;
+      cursor: pointer;
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      background: linear-gradient(145deg, #ffffff, #f0f9ff);
+      box-shadow: 0 22px 40px rgba(16, 70, 140, 0.15);
+      border-left: 8px solid #2563eb;
+    }
+    .project-card h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #1f3a6b, #236fa1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+    .project-card p { color: #2c3e50; margin-bottom: 8px; line-height: 1.5; }
+
+    /* ---------- CONTACT WITH ICONS (multicolor) ---------- */
+    .contact-block {
+      background: linear-gradient(115deg, #f2f9ff, #ffffff);
+      padding: 35px 40px;
+      border-radius: 50px 20px 50px 20px;
+      box-shadow: 0 20px 30px rgba(0,40,80,0.1);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 1.2rem;
+      background: rgba(255,255,255,0.8);
+      padding: 10px 24px;
+      border-radius: 60px;
+      box-shadow: 0 6px 12px rgba(0,20,50,0.1);
+    }
+    .contact-item i {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #1e3a8a, #2f80c0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .contact-item a {
+      text-decoration: none;
+      color: #1e2b45;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .contact-item a:hover { color: #2563eb; }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      text-align: center;
+      padding: 35px;
+      background: linear-gradient(145deg, #dbeafe, #e6f0fa);
+      color: #1e3a5f;
+      font-weight: 500;
+      border-top: 3px solid #256f9e;
+    }
+  </style>
+</head>
 <body>
 
-<header>
-<h1>Md. Toufic Ahmed</h1>
-<p>Secure Intelligent Mobile Systems Developer</p>
-<a href="#projects" class="btn">View Work</a>
-</header>
+<nav>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
 
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <h1>Md. Toufic Ahmed</h1>
+    <h2>🔐 Secure Intelligent Mobile Systems Developer</h2>
+    <p>
+      Building privacy‑first AI & mobile solutions — from deep learning perception to secure Android/Flutter apps.
+    </p>
+    <div class="buttons">
+      <a href="assets/toufic-cv.pdf" download class="btn">Download CV</a>
+      <a href="https://github.com/Toufic01" target="_blank" class="btn-outline"><i class="fab fa-github"></i> GitHub</a>
+      <a href="https://www.linkedin.com/in/toufic-ahmed-a4933a215/" target="_blank" class="btn-outline"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="assets/profile.png" alt="profile" class="profile" onerror="this.src='https://via.placeholder.com/250?text=Toufic'">
+  </div>
+</section>
+
+<!-- ABOUT (updated with 3+ years experience) -->
 <section id="about">
-<h2>About Me</h2>
-<p>
-Android & Flutter developer focused on building secure,
-AI-powered mobile applications. Experienced in machine
-learning and cybersecurity-driven software design.
-</p>
+  <h2>About Me</h2>
+  <p style="max-width: 900px; font-size: 1.2rem; background: #f0f7ff; padding: 30px; border-radius: 40px; box-shadow: 0 8px 16px rgba(0,0,0,0.02);text-align: justify;">
+    For 3+ years I've worked across the full stack of intelligent systems: Android development (Java → Flutter), 
+    machine learning & deep learning, plus cybersecurity analysis and network analyst roles. 
+    I blend secure coding practices with AI to build robust mobile and edge solutions.
+  </p>
 </section>
 
+<!-- SKILLS (animated slide-in, extended list) -->
 <section id="skills">
-<h2>Core Expertise</h2>
-
-<div class="grid">
-<div>
-<h3>Mobile Development</h3>
-<ul>
-<li>Java Android</li>
-<li>Flutter & Dart</li>
-<li>Firebase</li>
-</ul>
-</div>
-
-<div>
-<h3>Machine Learning</h3>
-<ul>
-<li>Python</li>
-<li>Audio ML</li>
-<li>Deep Learning</li>
-</ul>
-</div>
-
-<div>
-<h3>Cyber Security</h3>
-<ul>
-<li>Cryptography</li>
-<li>Vulnerability Scanning</li>
-<li>Steganography</li>
-</ul>
-</div>
-</div>
+  <h2>⚙️ Skills & Expertise</h2>
+  
+  <!-- First row - 6 skills (centered) -->
+  <div class="skill-grid" style="justify-content: center;">
+    <div class="card">ML / Deep Learning</div>
+    <div class="card">Android (Java)</div>
+    <div class="card">Flutter / Dart</div>
+    <div class="card">Python</div>
+    <div class="card">TensorFlow</div>
+    <div class="card">Cybersecurity</div>
+  </div>
+  
+  <!-- Second row - 5 skills (centered) -->
+  <div class="skill-grid" style="justify-content: center; margin-top: 20px;">
+    <div class="card">Data Analyst</div>
+    <div class="card">Network Analysis</div>
+    <div class="card">UI/Graphic Design</div>
+    <div class="card">Logo / Poster Design</div>
+    <div class="card">SQLite / Firebase</div>
+  </div>
 </section>
 
+<!-- PROJECTS (clickable cards with GitHub repo links) -->
 <section id="projects">
-<h2>Featured Projects</h2>
-<div id="repo-container"></div>
+  <h2>💡 Highlighted Projects</h2>
+  <div class="project-grid">
+
+    <div class="project-card" onclick="window.open('https://github.com/Toufic01/Emotion-Dection-Using-Machine-Learning-Methods-codes', '_blank');">
+      <h3>Emotion Detection ML</h3>
+      <p>Multilingual emotion recognition system analyzing cultural variations in emotional expression (ML, diverse datasets).</p>
+    </div>
+
+    <div class="project-card" onclick="window.open('https://github.com/Toufic01/sign-language-recognition', '_blank');">
+      <h3>Sign Language Recognition</h3>
+      <p>Real‑time deep learning system for sign language gestures, improving AI‑driven accessibility.</p>
+    </div>
+
+    <div class="project-card" onclick="window.open('https://github.com/Toufic01/Deeplearing-app-plant-disease-android', '_blank');">
+      <h3>Plant Doctor (Potato)</h3>
+      <p>Android app with deep learning to detect potato diseases via smartphone camera.</p>
+    </div>
+
+    <div class="project-card" onclick="window.open('https://github.com/Toufic01/Digital-Money-Bag-App', '_blank');">
+      <h3>Digital Money Bag</h3>
+      <p>Expense tracker Android app using SQLite for daily finances and calculations.</p>
+    </div>
+
+    <div class="project-card" onclick="window.open('https://github.com/Toufic01/Find-Medicine', '_blank');">
+      <h3>Find Medicine</h3>
+      <p>Android app with SQLite to search and display medicine information.</p>
+    </div>
+
+    <div class="project-card" onclick="window.open('https://github.com/Toufic01/Inventory_System', '_blank');">
+      <h3>Inventory System</h3>
+      <p>Hybrid Android app using Firebase + SQLite for efficient inventory management.</p>
+    </div>
+
+    <div class="project-card" onclick="window.open('https://github.com/Toufic01/BookFinder', '_blank');">
+      <h3>Book Finder (ISBN)</h3>
+      <p>Android tool that scans ISBN barcodes and fetches book details online.</p>
+    </div>
+    
+    <div class="project-card" onclick="window.open('https://github.com/Toufic01/WebView-with-flutter', '_blank');">
+      <h3>AppForge</h3>
+      <p>A Flutter-based app that converts multiple websites into a single Android app.</p>
+    </div>
+    
+    <div class="project-card" onclick="window.open('https://github.com/Toufic01/Job-Prediction-ml-and-flutter', '_blank');">
+      <h3>Job Predictor</h3>
+      <p>Combines deep learning with Flutter to predict job selection probability.</p>
+    </div>
+    
+    <div class="project-card" onclick="window.open('https://github.com/Toufic01/PDF-Reader', '_blank');">
+      <h3>Pdf Reader</h3>
+      <p>Feature-rich PDF reader application built with Flutter.</p>
+    </div>
+    
+    <div class="project-card" onclick="window.open('https://github.com/Toufic01/Calculator_flutter', '_blank');">
+      <h3>Calculator</h3>
+      <p>Elegant calculator app built with Flutter.</p>
+    </div>
+    
+    <div class="project-card" onclick="window.open('https://github.com/Toufic01/Image-Compressor', '_blank');">
+      <h3>Image Compressor</h3>
+      <p>Flutter app that compresses images and reduces file size efficiently.</p>
+    </div>
+    
+    <div class="project-card" onclick="window.open('https://github.com/Toufic01/Todo_tool_flutter', '_blank');">
+      <h3>To-do List</h3>
+      <p>Flutter-based task manager for organizing daily routines.</p>
+    </div>
+
+    <div class="project-card" onclick="window.open('https://github.com/Toufic01/Image_To_Sketch', '_blank');">
+      <h3>Image to Sketch</h3>
+      <p>Python + OpenCV real‑time live video to pencil-sketch converter.</p>
+    </div>
+  </div>
+</section>
+<!-- CONTACT with icons (WhatsApp, Email, LinkedIn) -->
+<section id="contact">
+  <h2>📬 Connect</h2>
+  <div class="contact-block">
+    <div class="contact-item">
+      <i class="fas fa-envelope"></i>
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=touficahmed007@gmail.com" target="_blank">touficahmed007@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <i class="fab fa-whatsapp"></i>
+      <a href="https://wa.me/8801722536524" target="_blank">+8801722536524</a>
+    </div>
+    <div class="contact-item">
+      <i class="fab fa-linkedin"></i>
+      <a href="https://www.linkedin.com/in/toufic-ahmed-a4933a215/" target="_blank">linkedin.com/in/toufic-ahmed</a>
+    </div>
+  </div>
+  <p style="margin-top: 20px; font-style: italic; color: #2c3e50;">📱 also available for freelance & collaboration</p>
 </section>
 
-<script src="script.js"></script>
+<footer>
+  <p>© 2026 Md Toufic Ahmed — Secure | Intelligent | Mobile</p>
+</footer>
+
+<!-- tiny fallback for missing images -->
+<script>
+  document.querySelectorAll('img').forEach(img => {
+    img.onerror = function() { this.src = 'https://via.placeholder.com/250?text=Toufic'; };
+  });
+</script>
 </body>
 </html>
